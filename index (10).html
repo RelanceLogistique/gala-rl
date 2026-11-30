@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soirée Hollywoodienne RL</title>
+<title>Karaoké des étoiles RL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",sys
 .concept h1{font-family:Cinzel,serif;font-weight:700;font-size:clamp(24px,4.6vw,40px);line-height:1.12;margin:0;text-wrap:balance}
 .concept .script{font-family:"Great Vibes",cursive;font-size:clamp(34px,7vw,56px);line-height:1.1;color:var(--gold);margin-top:2px}
 form{max-width:760px;margin:0 auto;background:#070504ee;border:1px solid var(--gold);border-radius:16px;padding:clamp(18px,4vw,28px);box-shadow:0 24px 60px #0009}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sub{margin:10px auto 0;max-width:560px;font-size:17px;color:var(--ink)}
 label{display:block;font-family:Cinzel,serif;font-weight:700;font-size:13px;color:var(--gold);margin-bottom:6px;letter-spacing:.03em}
 input[type=text],textarea,#q{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#14100a;border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
 textarea{min-height:110px;resize:vertical;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;line-height:1.4}
@@ -54,7 +55,7 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);ou
 h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0}
 .count{color:var(--mute);font-size:14px;margin-top:4px}
 .songs{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.songs li{padding:14px 18px;border-bottom:1px solid var(--line)}
+.songs li{display:flex;gap:14px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line)}
 .songs li:last-child{border-bottom:0}
 .songs li.new{animation:pop 1s ease-out}
 @keyframes pop{from{background:#e7c46b33}}
@@ -62,14 +63,16 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(24px,4vw,32px);line-
 .songs .a{color:var(--ink)}
 .songs .w{color:var(--mute);font-size:14px}
 .songs .h{margin:4px 0 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
-.empty{text-align:center;color:var(--mute);padding:28px 0}
+.songs .num{font-family:Cinzel,serif;font-weight:700;color:var(--gold);font-size:20px;flex:none;width:2ch;text-align:right}
+.songs .eq{display:block;font-family:Cinzel,serif;font-weight:700;font-size:18px;color:var(--gold)}
+.empty{display:block!important;text-align:center;color:var(--mute);padding:28px 0}
 footer{text-align:center;padding:30px 16px 40px;border-top:1px solid var(--line);margin-top:20px}
 footer .script{font-family:"Great Vibes",cursive;font-size:clamp(28px,5vw,40px);color:var(--gold)}
 footer img{width:44px;margin-top:10px}
 footer small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
 .toast{display:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#1b1205;font-weight:700;padding:10px 18px;border-radius:999px;z-index:9;box-shadow:0 8px 30px #000a}
 .toast[hidden]{display:none}
-@media(max-width:640px){.grid,.info{grid-template-columns:minmax(0,1fr)}.info div{padding:9px}}
+@media(max-width:640px){.grid2,.info{grid-template-columns:minmax(0,1fr)}.info div{padding:9px}}
 @media(prefers-reduced-motion:reduce){.songs li.new{animation:none}}
 </style>
 </head>
@@ -89,103 +92,101 @@ footer small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
 
 <section class="carpet">
   <div class="concept">
-    <h1 class="goldtxt">Chaque chanson raconte une histoire.</h1>
-    <div class="script">Quelle est la tienne ?</div>
+    <h1 class="goldtxt">Karaoké des étoiles</h1>
+    <div class="script">Montez sur scène !</div>
+    <p class="sub">Formez votre équipe (ou chantez en solo) et choisissez la chanson que vous allez performer.</p>
   </div>
   <form id="form" novalidate>
-    <div class="grid">
-      <div><label for="nom">Ton nom</label><input type="text" id="nom" maxlength="60" autocomplete="name" required></div>
+    <div class="grid2">
+      <div><label for="equipe">Nom de votre équipe</label><input type="text" id="equipe" maxlength="60" placeholder="Ex. Les Divas de l'appro" required></div>
+      <div><label for="membres">Qui chante ?</label><input type="text" id="membres" maxlength="200" placeholder="Ex. Julie, Marc, Sonia" required></div>
       <div><label for="titre">La chanson</label><input type="text" id="titre" maxlength="120" required></div>
       <div><label for="artiste">L'artiste</label><input type="text" id="artiste" maxlength="120" required></div>
     </div>
-    <div class="full"><label for="histoire">Ton histoire</label>
-      <textarea id="histoire" maxlength="800" placeholder="Cette chanson me rappelle…"></textarea></div>
-    <label class="ck"><input type="checkbox" id="micro" checked> Le DJ peut raconter mon histoire au micro pendant la soirée</label>
     <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="send"><span class="msg" id="msg" role="status"></span><button class="btn" id="send" type="submit">Ajouter ma chanson</button></div>
+    <div class="send"><span class="msg" id="msg" role="status"></span><button class="btn" id="send" type="submit">Inscrire mon équipe</button></div>
   </form>
 </section>
 
 <main class="wrap">
-  <div class="listhead"><h2 class="goldtxt">Les chansons de la soirée</h2><div class="count"><b id="n">0</b> chansons proposées</div></div>
+  <div class="listhead"><h2 class="goldtxt">Le programme du karaoké</h2><div class="count"><b id="n">0</b> équipes inscrites</div></div>
   <ul class="songs" id="wall"></ul>
 </main>
 
 <footer>
   <div class="script">Au plaisir de célébrer avec vous !</div>
   <img src="data:image/png;base64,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" alt="Relance Logistique">
-  <small>Souper des fêtes 2026 · Toutes les chansons sont visibles par tous</small>
+  <small>Souper des fêtes 2026 · Le programme est visible par tous</small>
 </footer>
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 {
-/* ===== À REMPLIR (Supabase > Project Settings > API) ===== */
+/* ===== Supabase ===== */
 const SUPABASE_URL = 'https://eyqzxrejobbzckbbqzyw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_7epODv5CjGCy6KSx75c9ew_uF2Nk15K';
-/* ======================================================== */
+/* ==================== */
 
 const DEMO = SUPABASE_URL.includes('VOTRE') || !window.supabase;
 const sb = DEMO ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 };
-let t; const toast = m => { const el = $('#toast'); el.textContent = m; el.hidden = false; clearTimeout(t); t = setTimeout(() => el.hidden = true, 2500); };
 
-let demo = store.get('rlg3', null) || [
-  {id:'1', created_at:'2026-11-24T14:00:00Z', nom:'Julie Tremblay', titre:'September', artiste:'Earth, Wind & Fire', histoire:'Notre chanson de fin de projet. Quand le dernier bon de commande est parti, tout le bureau s\'est levé pour danser.', micro:true},
-  {id:'2', created_at:'2026-11-24T16:00:00Z', nom:'Marc-André Roy', titre:'Dégénération', artiste:'Mes Aïeux', histoire:'Mon père la chantait en faisant le souper. Faux, mais avec tout son cœur.', micro:false}
+let demo = store.get('rlk1', null) || [
+  {id:'1', created_at:'2026-11-30T14:00:00Z', equipe:'Les Divas de l\'appro', membres:'Julie, Sonia, Karine', titre:'I Will Survive', artiste:'Gloria Gaynor'},
+  {id:'2', created_at:'2026-11-30T15:00:00Z', equipe:'Marc en solo', membres:'Marc-André', titre:'Dégénération', artiste:'Mes Aïeux'}
 ];
 
 async function add(row){
-  if (DEMO) { demo.unshift({...row, id:String(Date.now()), created_at:new Date().toISOString()}); store.set('rlg3', demo); return; }
-  const { error } = await sb.from('chansons').insert(row);
+  if (DEMO) { demo.push({...row, id:String(Date.now()), created_at:new Date().toISOString()}); store.set('rlk1', demo); return; }
+  const { error } = await sb.from('karaoke').insert(row);
   if (error) throw error;
 }
 async function list(){
   if (DEMO) return demo.slice();
-  const { data, error } = await sb.from('chansons').select('*').order('created_at', {ascending:false});
+  const { data, error } = await sb.from('karaoke').select('*').order('created_at', {ascending:true});
   if (error) throw error; return data || [];
 }
 
 let rows = [], seen = new Set(), first = true;
 function render(){
   $('#n').textContent = rows.length;
-  $('#wall').innerHTML = rows.length ? rows.map(r => `
+  $('#wall').innerHTML = rows.length ? rows.map((r, i) => `
     <li${!first && !seen.has(r.id) ? ' class="new"' : ''}>
-      <span class="t">${esc(r.titre)}</span> <span class="a">· ${esc(r.artiste)}</span> <span class="w">— ${esc(r.nom)}</span>
-      ${r.histoire ? `<p class="h">« ${esc(r.histoire)} »</p>` : ''}
-    </li>`).join('') : '<li class="empty">Sois la première personne à proposer une chanson !</li>';
+      <span class="num">${i + 1}</span>
+      <div><span class="eq">${esc(r.equipe)}</span>
+      <span class="t">${esc(r.titre)}</span> <span class="a">· ${esc(r.artiste)}</span><br>
+      <span class="w">Avec ${esc(r.membres)}</span></div>
+    </li>`).join('') : '<li class="empty">Aucune équipe pour l\'instant. Soyez les premiers sur scène !</li>';
   rows.forEach(r => seen.add(r.id)); first = false;
 }
 async function load(){ try { rows = await list(); render(); } catch(e) { console.error(e); } }
 
-const me = store.get('rlg3_nom', '');
-if (me) $('#nom').value = me;
-
 $('#form').addEventListener('submit', async e => {
   e.preventDefault();
   if ($('#website').value) return;
-  const row = { nom:$('#nom').value.trim(), titre:$('#titre').value.trim(), artiste:$('#artiste').value.trim(),
-                histoire:$('#histoire').value.trim() || null, micro:$('#micro').checked };
-  const miss = ['nom','titre','artiste'].find(k => !row[k]);
-  if (miss) { $('#msg').textContent = 'Il manque ton nom, la chanson ou l\'artiste.'; $('#' + miss).focus(); return; }
-  const b = $('#send'); b.disabled = true; b.textContent = 'Envoi…'; $('#msg').textContent = '';
+  const row = { equipe:$('#equipe').value.trim(), membres:$('#membres').value.trim(), titre:$('#titre').value.trim(), artiste:$('#artiste').value.trim() };
+  const miss = ['equipe','membres','titre','artiste'].find(k => !row[k]);
+  if (miss) { $('#msg').textContent = 'Remplis les 4 cases pour inscrire ton équipe.'; $('#' + miss).focus(); return; }
+  await load();
+  const dup = rows.find(r => norm(r.titre) === norm(row.titre));
+  if (dup) { $('#msg').textContent = '« ' + dup.titre + ' » est déjà prise par ' + dup.equipe + '. Choisis une autre chanson !'; $('#titre').focus(); return; }
+  const b = $('#send'); b.disabled = true; b.textContent = 'Inscription…'; $('#msg').textContent = '';
   try {
     await add(row);
-    store.set('rlg3_nom', row.nom);
-    ['titre','artiste','histoire'].forEach(k => $('#' + k).value = '');
-    $('#msg').textContent = 'Ta chanson est au programme ! Tu peux en ajouter une autre.';
+    ['equipe','membres','titre','artiste'].forEach(k => $('#' + k).value = '');
+    $('#msg').textContent = 'Votre équipe est inscrite ! Rendez-vous sur scène.';
     await load();
     $('#wall').scrollIntoView({behavior:'smooth', block:'start'});
-  } catch(err) { console.error(err); $('#msg').textContent = 'L\'envoi n\'a pas marché, réessaie.'; }
-  finally { b.disabled = false; b.textContent = 'Ajouter ma chanson'; }
+  } catch(err) { console.error(err); $('#msg').textContent = 'L\'inscription n\'a pas marché, réessaie.'; }
+  finally { b.disabled = false; b.textContent = 'Inscrire mon équipe'; }
 });
-
 
 $('#demoBar').hidden = !DEMO;
 load();
