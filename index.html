@@ -67,12 +67,25 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(24px,4vw,32px);line-
 .songs .h{margin:4px 0 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
 .songs .num{font-family:Cinzel,serif;font-weight:700;color:var(--gold);font-size:20px;flex:none;width:2ch;text-align:right}
 .songs .eq{display:block;font-family:Cinzel,serif;font-weight:700;font-size:18px;color:var(--gold)}
+.songs li{flex-wrap:wrap}
+.songs .body{flex:1 1 220px}
+.adm{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.adm .btn{font-family:"DM Sans",sans-serif}
+.edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1 1 100%}
+.edit input{min-height:42px;padding:8px 10px}
+.admbar{background:#2a1f0c;border:1px solid var(--gold2);color:var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px;text-align:center}
+.adminlink{display:block;margin:12px auto 0;background:none;border:0;color:#6d6455;font:inherit;font-size:12px;cursor:pointer;margin-top:12px;text-decoration:underline;min-height:32px}
+#adminForm{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+#adminForm[hidden]{display:none}
+#adminForm input{max-width:220px;min-height:42px}
+#adminMsg{display:block;width:100%;color:var(--gold);font-size:13px}
+@media(max-width:640px){.edit{grid-template-columns:minmax(0,1fr)}}
 .empty{display:block!important;text-align:center;color:var(--mute);padding:28px 0}
 footer{text-align:center;padding:30px 16px 40px;border-top:1px solid var(--line);margin-top:20px}
 footer .script{font-family:"Great Vibes",cursive;font-size:clamp(28px,5vw,40px);color:var(--gold)}
-footer img{width:44px;margin-top:10px}
+footer img{display:block;width:44px;margin:10px auto 0}
 footer small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
-.toast{display:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#1b1205;font-weight:700;padding:10px 18px;border-radius:999px;z-index:9;box-shadow:0 8px 30px #000a}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#1b1205;font-weight:700;padding:10px 18px;border-radius:999px;z-index:9;box-shadow:0 8px 30px #000a}
 .toast[hidden]{display:none}
 @media(max-width:640px){.grid2,.info{grid-template-columns:minmax(0,1fr)}.info div{padding:9px}}
 @media(prefers-reduced-motion:reduce){.songs li.new{animation:none}}
@@ -136,14 +149,14 @@ const store = {
 };
 
 const T = {
-  fr:{demo:"Aperçu : les inscriptions restent dans ce navigateur tant que la base n'est pas branchée.",date:'Vendredi 4 décembre',arrive:'Arrivée dès 17 h 30',dress:'Tenue de gala',dress2:'Paillettes et nœuds papillon',
+  fr:{admin:'Admin',adminOff:'Quitter le mode admin',adminCode:'Code admin',adminBad:'Code incorrect',adminOn:'Mode admin : vous pouvez modifier ou supprimer les équipes.',edit:'Modifier',del:'Supprimer',confirm:'Confirmer ?',save:'Enregistrer',cancel:'Annuler',saved:'Équipe modifiée.',deleted:'Équipe supprimée.',actErr:'Action refusée. Vérifie le code admin.',demo:"Aperçu : les inscriptions restent dans ce navigateur tant que la base n'est pas branchée.",date:'Vendredi 4 décembre',arrive:'Arrivée dès 17 h 30',dress:'Tenue de gala',dress2:'Paillettes et nœuds papillon',
       title:'Karaoké des étoiles',stage:'Montez sur scène !',sub:'Formez votre équipe (ou chantez en solo) et choisissez la chanson que vous allez performer.',
       lTeam:'Nom de votre équipe',pTeam:"Ex. Les Divas de l'appro",lWho:'Qui chante ?',pWho:'Ex. Julie, Marc, Sonia',lSong:'La chanson',lArtist:"L'artiste",
       send:'Inscrire mon équipe',sending:'Inscription…',prog:'Le programme du karaoké',teams:'équipes inscrites',bye:'Au plaisir de célébrer avec vous !',
       foot:'Souper des fêtes 2026 · Le programme est visible par tous',with:'Avec',empty:"Aucune équipe pour l'instant. Soyez les premiers sur scène !",
       miss:'Remplis les 4 cases pour inscrire ton équipe.',dup:(s,e)=>`« ${s} » est déjà prise par ${e}. Choisis une autre chanson !`,
       ok:'Votre équipe est inscrite ! Rendez-vous sur scène.',err:"L'inscription n'a pas marché, réessaie.",other:'EN',otherLabel:'Switch to English',page:'Karaoké des étoiles RL'},
-  en:{demo:'Preview: sign-ups stay in this browser until the database is connected.',date:'Friday, December 4',arrive:'Arrival from 5:30 p.m.',dress:'Gala attire',dress2:'Sequins and bow ties',
+  en:{admin:'Admin',adminOff:'Leave admin mode',adminCode:'Admin code',adminBad:'Wrong code',adminOn:'Admin mode: you can edit or delete teams.',edit:'Edit',del:'Delete',confirm:'Confirm?',save:'Save',cancel:'Cancel',saved:'Team updated.',deleted:'Team deleted.',actErr:'Action refused. Check the admin code.',demo:'Preview: sign-ups stay in this browser until the database is connected.',date:'Friday, December 4',arrive:'Arrival from 5:30 p.m.',dress:'Gala attire',dress2:'Sequins and bow ties',
       title:'Karaoke of the Stars',stage:'Take the stage!',sub:'Form your team (or sing solo) and pick the song you will perform.',
       lTeam:'Team name',pTeam:'E.g. The Procurement Divas',lWho:"Who's singing?",pWho:'E.g. Julie, Marc, Sonia',lSong:'Song',lArtist:'Artist',
       send:'Sign up my team',sending:'Signing up…',prog:'Karaoke line-up',teams:'teams signed up',bye:'Looking forward to celebrating with you!',
@@ -153,6 +166,7 @@ const T = {
 };
 let L = store.get('rlk_lang', (navigator.language || 'fr').toLowerCase().startsWith('en') ? 'en' : 'fr');
 const tr = k => T[L][k];
+let toastT; const toast = m => { const el = $('#toast'); el.textContent = m; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2800); };
 function applyLang(){
   document.documentElement.lang = L;
   document.title = tr('page');
@@ -183,16 +197,26 @@ async function list(){
 let rows = [], seen = new Set(), first = true;
 function render(){
   $('#n').textContent = rows.length;
-  $('#wall').innerHTML = rows.length ? rows.map((r, i) => `
+  $('#wall').innerHTML = rows.length ? rows.map((r, i) => editing === r.id ? `
+    <li><span class="num">${i + 1}</span>
+      <div class="edit">
+        <input id="e_equipe" maxlength="60" value="${esc(r.equipe)}" aria-label="${esc(tr('lTeam'))}">
+        <input id="e_membres" maxlength="200" value="${esc(r.membres)}" aria-label="${esc(tr('lWho'))}">
+        <input id="e_titre" maxlength="120" value="${esc(r.titre)}" aria-label="${esc(tr('lSong'))}">
+        <input id="e_artiste" maxlength="120" value="${esc(r.artiste)}" aria-label="${esc(tr('lArtist'))}">
+      </div>
+      <div class="adm"><button class="btn sm" type="button" data-act="save" data-id="${esc(r.id)}">${tr('save')}</button><button class="btn out sm" type="button" data-act="cancel">${tr('cancel')}</button></div>
+    </li>` : `
     <li${!first && !seen.has(r.id) ? ' class="new"' : ''}>
       <span class="num">${i + 1}</span>
-      <div><span class="eq">${esc(r.equipe)}</span>
+      <div class="body"><span class="eq">${esc(r.equipe)}</span>
       <span class="t">${esc(r.titre)}</span> <span class="a">· ${esc(r.artiste)}</span><br>
       <span class="w">${tr('with')} ${esc(r.membres)}</span></div>
+      ${ADMIN ? `<div class="adm"><button class="btn out sm" type="button" data-act="edit" data-id="${esc(r.id)}">${tr('edit')}</button><button class="btn out sm" type="button" data-act="del" data-id="${esc(r.id)}">${tr('del')}</button></div>` : ''}
     </li>`).join('') : `<li class="empty">${tr('empty')}</li>`;
   rows.forEach(r => seen.add(r.id)); first = false;
 }
-async function load(){ try { rows = await list(); render(); } catch(e) { console.error(e); } }
+async function load(){ if (editing) return; try { rows = await list(); render(); } catch(e) { console.error(e); } }
 
 $('#form').addEventListener('submit', async e => {
   e.preventDefault();
@@ -212,6 +236,39 @@ $('#form').addEventListener('submit', async e => {
     $('#wall').scrollIntoView({behavior:'smooth', block:'start'});
   } catch(err) { console.error(err); $('#msg').textContent = tr('err'); }
   finally { b.disabled = false; b.textContent = tr('send'); }
+});
+
+
+/* ---------- Modifier / supprimer (ouvert à tous) ---------- */
+const ADMIN = true; let editing = null;
+async function upd(id, row){
+  if (DEMO) { Object.assign(demo.find(r => r.id === id) || {}, row); store.set('rlk1', demo); return; }
+  const { error } = await sb.from('karaoke').update(row).eq('id', id);
+  if (error) throw error;
+}
+async function del(id){
+  if (DEMO) { demo = demo.filter(r => r.id !== id); store.set('rlk1', demo); return; }
+  const { error } = await sb.from('karaoke').delete().eq('id', id);
+  if (error) throw error;
+}
+$('#wall').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-act]'); if (!b || !ADMIN) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  if (act === 'edit') { editing = id; render(); $('#e_equipe').focus(); return; }
+  if (act === 'cancel') { editing = null; render(); return; }
+  try {
+    if (act === 'save') {
+      const row = { equipe:$('#e_equipe').value.trim(), membres:$('#e_membres').value.trim(), titre:$('#e_titre').value.trim(), artiste:$('#e_artiste').value.trim() };
+      if (!row.equipe || !row.membres || !row.titre || !row.artiste) { toast(tr('miss')); return; }
+      const dup = rows.find(r => r.id !== id && norm(r.titre) === norm(row.titre));
+      if (dup) { toast(tr('dup')(dup.titre, dup.equipe)); return; }
+      await upd(id, row); editing = null; toast(tr('saved')); await load();
+    }
+    if (act === 'del') {
+      if (!b.dataset.confirm) { b.dataset.confirm = '1'; b.textContent = tr('confirm'); setTimeout(() => { if (b.isConnected) { delete b.dataset.confirm; b.textContent = tr('del'); } }, 3000); return; }
+      await del(id); toast(tr('deleted')); await load();
+    }
+  } catch(err) { console.error(err); toast(tr('err')); }
 });
 
 $('#demoBar').hidden = !DEMO;
